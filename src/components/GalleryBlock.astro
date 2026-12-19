@@ -71,12 +71,12 @@ const gridClass =
             class:list={[
               'relative w-full text-left overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
               item.isPlan || isDrawingLayout
-                ? 'bg-white border border-rule p-4 sm:p-8'
+                ? 'bg-white border border-rule p-4 sm:p-8 flex-1 flex items-center justify-center'
                 : 'bg-plate',
             ]}
             aria-label={`Inspect ${item.caption ?? item.alt}`}
           >
-            <div class="overflow-hidden w-full">
+            <div class="overflow-hidden w-full flex items-center justify-center">
               <Image
                 src={item.src}
                 alt={item.alt}
@@ -92,7 +92,7 @@ const gridClass =
                 decoding="async"
                 class:list={[
                   'w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.012]',
-                  item.isPlan || isDrawingLayout ? 'object-contain max-h-[78vh] mx-auto' : 'object-cover',
+                  item.isPlan || isDrawingLayout ? 'object-contain max-h-[68vh] mx-auto' : 'object-cover',
                 ]}
               />
             </div>

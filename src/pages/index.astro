@@ -13,36 +13,44 @@ const totalCount = projects.length;
 const proCount = projects.filter((p) => p.data.category === 'professional').length;
 const academicCount = projects.filter((p) => p.data.category === 'academic').length;
 
-// Anchor works span both columns for architectural editorial pacing
-const isWideFeature = (num: string) => num === '01' || num === '07';
+const getPlateCount = (p: (typeof projects)[number]) =>
+  1 + p.data.gallery.reduce((sum, block) => sum + block.items.length, 0);
+
+// Editorial 12-column rhythm: alternates 7+5 and 5+7 per row so every pair aligns cleanly with zero orphans
+const getColSpanClass = (idx: number) => {
+  const row = Math.floor(idx / 2);
+  const isFirstInRow = idx % 2 === 0;
+  const isWide = row % 2 === 0 ? isFirstInRow : !isFirstInRow;
+  return isWide ? 'md:col-span-7' : 'md:col-span-5';
+};
 ---
 
 <BaseLayout title={SITE.title} description={SITE.description}>
   <div class="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
     <!-- Architect Introduction Hero: Portrait & Narrative -->
-    <section class="pt-10 sm:pt-14 lg:pt-20 pb-14 sm:pb-20 border-b border-rule">
+    <section class="pt-8 sm:pt-12 lg:pt-16 pb-12 sm:pb-16 border-b border-rule">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-12 xl:gap-x-16 gap-y-8 items-start">
         <!-- Row 1 Left: Name & Architectural Lead -->
-        <div class="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-4">
+        <div class="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-3.5">
           <p class="font-mono text-[11px] uppercase tracking-[0.11em] text-stone">
             {HERO_INTRO.kicker}
           </p>
-          <h1 class="text-4xl sm:text-5xl lg:text-[3.75rem] font-medium tracking-[-0.03em] leading-[1.03] text-ink">
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-medium tracking-[-0.03em] leading-[1.04] text-ink">
             {HERO_INTRO.title}
           </h1>
-          <p class="text-lg sm:text-xl lg:text-[1.35rem] font-normal tracking-[-0.015em] leading-[1.4] text-ink-secondary max-w-2xl pt-1">
+          <p class="text-lg sm:text-xl lg:text-[1.3rem] font-normal tracking-[-0.015em] leading-[1.42] text-ink-secondary max-w-2xl pt-0.5">
             {HERO_INTRO.lead}
           </p>
         </div>
 
         <!-- Portrait Plate: Appears right after heading on mobile, spans full height right column on desktop -->
-        <figure class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 w-full max-w-[440px] lg:max-w-none">
+        <figure class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 w-full max-w-[420px] lg:max-w-[460px] lg:ml-auto">
           <div class="aspect-[4/5] w-full overflow-hidden bg-plate border border-rule/80">
             <Image
               src={portraitImage}
               alt="Romi Machaalani, architect in Beirut, Lebanon"
               widths={[520, 880, 1300]}
-              sizes="(max-width: 1024px) 92vw, 38vw"
+              sizes="(max-width: 1024px) 92vw, 34vw"
               loading="eager"
               fetchpriority="high"
               decoding="async"
@@ -58,8 +66,8 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
           </figcaption>
         </figure>
 
-        <!-- Row 2 Left: Elegant Bio, Practice Facts & Actions -->
-        <div class="lg:col-span-7 lg:col-start-1 lg:row-start-2 space-y-8 pt-1">
+        <!-- Row 2 Left: Editorial Bio, Practice Facts & Actions -->
+        <div class="lg:col-span-7 lg:col-start-1 lg:row-start-2 space-y-7 pt-1">
           <div class="space-y-4 text-[15px] sm:text-base leading-[1.72] text-ink-secondary max-w-2xl">
             {HERO_INTRO.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
           </div>
@@ -79,7 +87,7 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
             }
           </dl>
 
-          <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a
               href="#selected-works"
               class="inline-flex items-center gap-3 px-5 py-3 border border-ink bg-ink text-canvas hover:bg-canvas hover:text-ink transition-colors font-mono text-[11px] uppercase tracking-[0.09em]"
@@ -126,9 +134,9 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
     <!-- Filter & View Mode Bar -->
     <section
       aria-label="Filter projects"
-      class="py-5 border-b border-rule flex flex-col md:flex-row md:items-center justify-between gap-4"
+      class="py-5 border-b border-rule flex flex-col lg:flex-row lg:items-center justify-between gap-4"
     >
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2" role="group" aria-label="Project categories">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5" role="group" aria-label="Project categories">
         <button
           type="button"
           data-filter="all"
@@ -180,7 +188,7 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
         </button>
       </div>
 
-      <div class="flex items-center gap-4 self-start md:self-auto">
+      <div class="flex items-center justify-between sm:justify-start gap-4">
         <span id="visible-count" class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted tabular-nums">
           {String(totalCount).padStart(2, '0')} Shown
         </span>
@@ -205,62 +213,65 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
       </div>
     </section>
 
-    <!-- Gallery Grid View -->
-    <section id="works-grid" class="pt-10 sm:pt-14 grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-14 sm:gap-y-20">
+    <!-- Editorial Asymmetric 12-Column Gallery Grid -->
+    <section
+      id="works-grid"
+      class="pt-10 sm:pt-14 grid grid-cols-1 md:grid-cols-12 gap-x-8 lg:gap-x-10 gap-y-14 sm:gap-y-20"
+    >
       {
         projects.map((project, idx) => {
-          const wide = isWideFeature(project.data.number);
+          const spanClass = getColSpanClass(idx);
+          const plates = getPlateCount(project);
           return (
             <article
               data-project-card
               data-category={project.data.category}
               data-group={project.data.filterGroup}
-              data-wide={wide ? 'true' : 'false'}
-              class:list={[
-                'gallery-card group',
-                wide ? 'md:col-span-2' : '',
-              ]}
+              class:list={['gallery-card group min-w-0', spanClass]}
             >
-              <a href={withBase(`/projects/${project.id}`)} class="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
-                <div
-                  class:list={[
-                    'gallery-frame w-full overflow-hidden bg-plate border border-rule/60',
-                    wide ? 'aspect-[16/9] sm:aspect-[21/10]' : 'aspect-[4/3]',
-                  ]}
-                >
+              <a
+                href={withBase(`/projects/${project.id}`)}
+                class="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              >
+                <div class="gallery-frame w-full h-[250px] sm:h-[340px] lg:h-[420px] overflow-hidden bg-plate border border-rule/80 group-hover:border-ink/35 transition-colors duration-300">
                   <Image
                     src={project.data.heroImage}
                     alt={project.data.heroAlt}
-                    widths={wide ? [768, 1280, 1800] : [540, 960, 1360]}
-                    sizes={wide ? '(max-width: 1440px) 92vw, 1312px' : '(max-width: 768px) 94vw, 45vw'}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    widths={[560, 960, 1440]}
+                    sizes={spanClass === 'md:col-span-7' ? '(max-width: 768px) 94vw, 55vw' : '(max-width: 768px) 94vw, 39vw'}
+                    loading={idx < 2 ? 'eager' : 'lazy'}
                     decoding="async"
                     class="w-full h-full object-cover block"
                   />
                 </div>
 
-                <div class="pt-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-transparent group-hover:border-rule pb-3 transition-colors">
-                  <div class="flex items-baseline gap-3 min-w-0">
-                    <span class="font-mono text-xs text-stone tabular-nums shrink-0">
-                      {project.data.number}
+                <!-- Clean Vertical Stack: Zero Horizontal Crowding or Truncation -->
+                <div class="pt-4 space-y-2 border-b border-rule/70 group-hover:border-ink/40 pb-5 transition-colors">
+                  <div class="flex items-start justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.07em] text-ink-muted">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 min-w-0">
+                      <span class="text-stone font-medium tabular-nums">{project.data.number}</span>
+                      <span aria-hidden="true">·</span>
+                      <span class="tabular-nums">{project.data.year}</span>
+                      <span aria-hidden="true">·</span>
+                      <span class="break-words">{project.data.location}</span>
+                    </div>
+                    <span class="hidden sm:inline-block font-mono text-[10px] tracking-[0.08em] text-ink-muted group-hover:text-ink transition-colors shrink-0 whitespace-nowrap pt-0.5">
+                      {String(plates).padStart(2, '0')} Plates →
                     </span>
-                    <h3 class="text-lg sm:text-xl font-medium tracking-[-0.015em] text-ink truncate">
-                      {project.data.title}
-                    </h3>
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted shrink-0">
-                    <span class="tabular-nums">{project.data.year}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{project.data.location}</span>
-                    <span class="hidden sm:inline" aria-hidden="true">·</span>
-                    <span class="hidden sm:inline">{project.data.category}</span>
-                  </div>
+                  <h3 class="text-xl sm:text-[1.375rem] font-medium tracking-[-0.02em] leading-snug text-ink">
+                    {project.data.title}
+                  </h3>
+
+                  <p class="text-sm text-ink-secondary leading-relaxed max-w-2xl">
+                    {project.data.summary}
+                  </p>
+
+                  <p class="pt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+                    {project.data.typology}
+                  </p>
                 </div>
-
-                <p class="mt-1 text-sm text-ink-secondary line-clamp-2 max-w-2xl">
-                  {project.data.summary}
-                </p>
               </a>
             </article>
           );
@@ -291,7 +302,7 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
               <div class="md:col-span-1 font-mono text-xs text-stone tabular-nums">
                 {project.data.number}
               </div>
-              <div class="md:col-span-4 flex items-baseline gap-2">
+              <div class="md:col-span-4 flex flex-wrap items-baseline gap-2">
                 <span class="text-base sm:text-lg font-medium tracking-[-0.01em] text-ink group-hover:underline underline-offset-4 decoration-1">
                   {project.data.title}
                 </span>
@@ -328,18 +339,28 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
   const indexBtn = document.getElementById('view-index-btn');
 
   const applyFilter = (filter: string) => {
-    let visible = 0;
+    const visibleCards: HTMLElement[] = [];
 
     cards.forEach((card) => {
       const cat = card.dataset.category ?? '';
       const group = card.dataset.group ?? '';
       const matches = filter === 'all' || cat === filter || group === filter;
       card.classList.toggle('hidden', !matches);
+      if (matches) visibleCards.push(card);
+    });
 
-      if (card.dataset.wide === 'true') {
-        card.classList.toggle('md:col-span-2', filter === 'all');
+    // Rebalance 7/5 alternating spans dynamically so filtered subsets never leave awkward orphan columns
+    visibleCards.forEach((card, i) => {
+      card.classList.remove('md:col-span-7', 'md:col-span-5', 'md:col-span-12');
+      const isLastOdd = visibleCards.length % 2 === 1 && i === visibleCards.length - 1;
+      if (isLastOdd) {
+        card.classList.add('md:col-span-12');
+      } else {
+        const row = Math.floor(i / 2);
+        const isFirstInRow = i % 2 === 0;
+        const isWide = row % 2 === 0 ? isFirstInRow : !isFirstInRow;
+        card.classList.add(isWide ? 'md:col-span-7' : 'md:col-span-5');
       }
-      if (matches) visible++;
     });
 
     rows.forEach((row) => {
@@ -359,7 +380,7 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
     });
 
     if (countEl) {
-      countEl.textContent = `${String(visible).padStart(2, '0')} Shown`;
+      countEl.textContent = `${String(visibleCards.length).padStart(2, '0')} Shown`;
     }
   };
 
