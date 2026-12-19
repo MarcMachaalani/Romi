@@ -21,6 +21,22 @@ export const SITE = {
   ] as Array<{ label: string; href: string }>,
 };
 
+export const HERO_INTRO = {
+  kicker: 'Architect · Beirut, Lebanon',
+  title: 'Romi Machaalani',
+  lead: 'Designing spaces where spatial poetry, urban context, and tectonic precision converge.',
+  paragraphs: [
+    'I am a Beirut-based Lebanese-Canadian architect and Master of Architecture graduate from the Lebanese University. At heart, architecture begins with listening closely to a place—its light, coastal topography, street grain, and memory—and translating that reading into enduring human-scaled spaces.',
+    'From organic cultural landmarks and heritage stone restorations to fabrication-ready LOD 400 BIM delivery across Lebanon, Dubai, Riyadh, and West Africa, my practice bridges conceptual design, interior architecture, and teaching Digital Architectural Representation at Saint Joseph University of Beirut (USJ).',
+  ],
+  highlights: [
+    { label: 'Practice', value: 'Architecture & Interiors' },
+    { label: 'Execution', value: 'BIM LOD 400 · Revit' },
+    { label: 'Teaching', value: 'USJ Beirut Instructor' },
+    { label: 'Languages', value: 'French · English · Arabic' },
+  ],
+};
+
 export const BIO = {
   headline: 'Architecture shaped by execution rigor, spatial narrative, and digital precision.',
   paragraphs: [

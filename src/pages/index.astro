@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, withBase } from '../data/site';
+import portraitImage from '../assets/portrait/romi-portrait.jpg';
+import { SITE, HERO_INTRO, withBase } from '../data/site';
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => Number(a.data.number) - Number(b.data.number)
@@ -18,26 +19,108 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
 
 <BaseLayout title={SITE.title} description={SITE.description}>
   <div class="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
-    <!-- Opening Editorial Band -->
-    <section class="pt-12 sm:pt-20 pb-10 sm:pb-14 border-b border-rule">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-        <div class="lg:col-span-8">
-          <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-4">
-            Architecture Portfolio · Selected Works ({String(totalCount).padStart(2, '0')})
+    <!-- Architect Introduction Hero: Portrait & Narrative -->
+    <section class="pt-10 sm:pt-14 lg:pt-20 pb-14 sm:pb-20 border-b border-rule">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-12 xl:gap-x-16 gap-y-8 items-start">
+        <!-- Row 1 Left: Name & Architectural Lead -->
+        <div class="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-4">
+          <p class="font-mono text-[11px] uppercase tracking-[0.11em] text-stone">
+            {HERO_INTRO.kicker}
           </p>
-          <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-medium tracking-[-0.025em] leading-[1.08] text-ink max-w-3xl">
-            Architecture, interior detail, and BIM execution.
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.75rem] font-medium tracking-[-0.03em] leading-[1.03] text-ink">
+            {HERO_INTRO.title}
           </h1>
+          <p class="text-lg sm:text-xl lg:text-[1.35rem] font-normal tracking-[-0.015em] leading-[1.4] text-ink-secondary max-w-2xl pt-1">
+            {HERO_INTRO.lead}
+          </p>
         </div>
-        <div class="lg:col-span-4 lg:text-right space-y-2">
-          <p class="text-sm text-ink-secondary leading-relaxed max-w-sm lg:ml-auto">
-            Selected client commissions, LOD 400 BIM delivery, and academic design studies across Beirut, Dubai, West Africa, Riyadh, and Europe.
-          </p>
-          <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-            {SITE.location}
-          </p>
+
+        <!-- Portrait Plate: Appears right after heading on mobile, spans full height right column on desktop -->
+        <figure class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 w-full max-w-[440px] lg:max-w-none">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-plate border border-rule/80">
+            <Image
+              src={portraitImage}
+              alt="Romi Machaalani — Architect in Beirut, Lebanon"
+              widths={[520, 880, 1300]}
+              sizes="(max-width: 1024px) 92vw, 38vw"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-full object-cover object-center block"
+            />
+          </div>
+          <figcaption class="mt-3 flex items-baseline justify-between gap-4 font-mono text-[11px] text-ink-muted tracking-[0.04em]">
+            <span>
+              <span class="text-ink tabular-nums mr-2">00</span>
+              Romi Machaalani — Architect
+            </span>
+            <span class="uppercase tracking-[0.08em] text-stone">Beirut</span>
+          </figcaption>
+        </figure>
+
+        <!-- Row 2 Left: Elegant Bio, Practice Facts & Actions -->
+        <div class="lg:col-span-7 lg:col-start-1 lg:row-start-2 space-y-8 pt-1">
+          <div class="space-y-4 text-[15px] sm:text-base leading-[1.72] text-ink-secondary max-w-2xl">
+            {HERO_INTRO.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+
+          <dl class="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 py-5 border-y border-rule">
+            {
+              HERO_INTRO.highlights.map((item) => (
+                <div class="space-y-1">
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.09em] text-ink-muted">
+                    {item.label}
+                  </dt>
+                  <dd class="text-xs sm:text-[13px] font-medium text-ink">
+                    {item.value}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+            <a
+              href="#selected-works"
+              class="inline-flex items-center gap-3 px-5 py-3 border border-ink bg-ink text-canvas hover:bg-canvas hover:text-ink transition-colors font-mono text-[11px] uppercase tracking-[0.09em]"
+            >
+              <span>Selected Works ({String(totalCount).padStart(2, '0')})</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+
+            <a
+              href={withBase('/info')}
+              class="hairline-link font-mono text-[11px] uppercase tracking-[0.09em] text-ink-secondary hover:text-ink py-1 transition-colors"
+            >
+              Biography &amp; CV →
+            </a>
+
+            <a
+              href={withBase(SITE.cvUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hairline-link font-mono text-[11px] uppercase tracking-[0.09em] text-ink-muted hover:text-ink py-1 transition-colors"
+            >
+              Download PDF ↗
+            </a>
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- Selected Works Section Heading -->
+    <section id="selected-works" class="scroll-mt-20 pt-14 sm:pt-20 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-rule">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-2">
+          Portfolio Archive · {String(totalCount).padStart(2, '0')} Projects
+        </p>
+        <h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink">
+          Selected Works
+        </h2>
+      </div>
+      <p class="text-sm text-ink-secondary max-w-md">
+        Professional commissions, LOD 400 BIM coordination, interior architecture, and academic design theses.
+      </p>
     </section>
 
     <!-- Filter & View Mode Bar -->
@@ -150,8 +233,7 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
                     alt={project.data.heroAlt}
                     widths={wide ? [768, 1280, 1800] : [540, 960, 1360]}
                     sizes={wide ? '(max-width: 1440px) 92vw, 1312px' : '(max-width: 768px) 94vw, 45vw'}
-                    loading={idx < 2 ? 'eager' : 'lazy'}
-                    fetchpriority={idx === 0 ? 'high' : undefined}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
                     decoding="async"
                     class="w-full h-full object-cover block"
                   />
@@ -162,9 +244,9 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
                     <span class="font-mono text-xs text-stone tabular-nums shrink-0">
                       {project.data.number}
                     </span>
-                    <h2 class="text-lg sm:text-xl font-medium tracking-[-0.015em] text-ink truncate">
+                    <h3 class="text-lg sm:text-xl font-medium tracking-[-0.015em] text-ink truncate">
                       {project.data.title}
-                    </h2>
+                    </h3>
                   </div>
 
                   <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted shrink-0">
@@ -254,7 +336,6 @@ const isWideFeature = (num: string) => num === '01' || num === '07';
       const matches = filter === 'all' || cat === filter || group === filter;
       card.classList.toggle('hidden', !matches);
 
-      // Only span wide when showing 'all' so filtered views keep clean 2-col symmetry
       if (card.dataset.wide === 'true') {
         card.classList.toggle('md:col-span-2', filter === 'all');
       }
