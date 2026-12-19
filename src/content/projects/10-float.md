@@ -9,10 +9,10 @@ location: "Stara Zagora, Bulgaria"
 role: "Architectural Studio Designer"
 firmOrContext: "Lebanese University"
 status: "Academic Studio"
-summary: "A timber-framed puppet theater inspired by marionette strings, featuring a suspended auditorium box, convertible ground stage, and exterior promenade stairs."
+summary: "A timber puppet theater inspired by marionette strings, with a suspended upper box, convertible ground stage, and facade promenade stairs."
 heroImage: "../../assets/projects/10-float/hero.png"
 heroAlt: "Street perspective render of FLOAT Puppet Theater showing suspended timber volume held by vertical rods and sculptural hand"
-heroCaption: "Primary corner perspective highlighting the suspended timber auditorium box and cascading promenade stair."
+heroCaption: "Corner perspective showing the suspended timber box, vertical rods, and facade stairs."
 aspectHint: "landscape"
 gallery:
   - layout: "drawing-diptych"
@@ -20,39 +20,39 @@ gallery:
     items:
       - src: "../../assets/projects/10-float/ground-plan.jpeg"
         alt: "Ground floor architectural CAD plan illustrating convertible auditorium seating, cafe, and open civic plaza"
-        caption: "Ground Floor Plan — Convertible theater seating expanding seamlessly into the public courtyard."
+        caption: "Ground Floor Plan: convertible theater seating opening onto the public street plaza."
         isPlan: true
       - src: "../../assets/projects/10-float/suspension-elevation.png"
         alt: "Architectural elevation diagram showing the suspended timber box and overhead cable suspension truss"
-        caption: "Structural Elevation — Vertical steel rods and overhead timber portal suspending the upper box."
+        caption: "Structural Elevation: vertical steel rods and overhead portal holding the suspended theater box."
         isPlan: true
   - layout: "diptych"
     sectionTitle: "Spatial Choreography"
     items:
       - src: "../../assets/projects/10-float/rear-aerial.png"
         alt: "Aerial view of glazed circulation tower, planted roof terrace, and suspended performance volume"
-        caption: "Elevated roof garden with timber puppetry kiosks and glazed elevator tower."
+        caption: "Rear aerial view showing the planted roof garden and glazed lift tower."
         isPlan: false
       - src: "../../assets/projects/10-float/atrium-upward.png"
         alt: "Interior atrium view looking past cascading wooden stairs toward suspended auditorium soffit"
-        caption: "Open central atrium crossed by timber promenade bridges."
+        caption: "Central atrium crossed by timber stairs leading toward the suspended box."
         isPlan: false
   - layout: "triptych"
     items:
       - src: "../../assets/projects/10-float/courtyard-topdown.png"
         alt: "Top-down courtyard perspective showing outdoor theater seating beneath suspended vertical cables"
-        caption: "Bird's-eye view of the outdoor convertible stage."
+        caption: "Top-down view of the convertible outdoor auditorium."
         isPlan: false
       - src: "../../assets/projects/10-float/plaza-performance.png"
         alt: "Ground-floor audience gathered in open courtyard between glass facade and wooden strings"
-        caption: "Daylight performance courtyard opening toward the street."
+        caption: "Open courtyard performance setup framed by timber vertical rods."
         isPlan: false
       - src: "../../assets/projects/10-float/rooftop-terrace.jpeg"
         alt: "Perspective across rooftop performance deck and stepped outdoor amphitheater"
-        caption: "Rooftop terrace overlooking the central performance well."
+        caption: "Rooftop terrace overlooking the central courtyard."
         isPlan: false
 ---
 
-Set in **Stara Zagora, Bulgaria**—a city celebrated for its rich puppetry tradition—*FLOAT* translates the mechanics and wonder of marionette theater into structural architecture.
+*FLOAT* is a puppet theater located in **Stara Zagora, Bulgaria**, a city with a longstanding puppetry heritage.
 
-Constructed primarily from sustainable timber, the upper theater box appears weightlessly suspended in mid-air by slender vertical tension elements evocative of puppet strings. Beneath it, the ground floor hosts a **fully convertible auditorium** capable of opening completely onto the street plaza, while diagonal exterior stairs weave up through the glazed facade to create an interactive vertical promenade.
+Inspired by marionette strings and built primarily with sustainable wood, the design suspends the main upper volume from vertical structural rods rising out of the plaza. On the ground floor, the main theater is fully convertible for indoor or open-air performances, while exterior stairs climb across the glazed facade to form an active public promenade.

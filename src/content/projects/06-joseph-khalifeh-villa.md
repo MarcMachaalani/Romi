@@ -9,10 +9,10 @@ location: "Rashana, Lebanon"
 role: "Architectural Design & 3D Visualization"
 firmOrContext: "Private Commission (Freelance)"
 status: "Concept & Design Development"
-summary: "Minimalist white-and-timber residential extension cantilevered over an infinity pool deck to frame panoramic views of the Rashana valley."
+summary: "Minimalist white-and-timber residential extension cantilevered over an infinity pool deck facing the Rashana valley."
 heroImage: "../../assets/projects/06-joseph-khalifeh-villa/hero.jpg"
 heroAlt: "Exterior architectural render of Joseph Khalifeh Villa showing white interlocking volumes, corner glazing, and infinity pool"
-heroCaption: "Main valley elevation uniting clean white cantilevered volumes with timber decking and infinity water edge."
+heroCaption: "Valley-facing elevation combining white plaster volumes, timber decking, and an infinity pool."
 aspectHint: "landscape"
 gallery:
   - layout: "diptych"
@@ -24,7 +24,7 @@ gallery:
         isPlan: false
       - src: "../../assets/projects/06-joseph-khalifeh-villa/infinity-pool-east.jpeg"
         alt: "East facade elevation across the infinity pool overlooking the hillside"
-        caption: "Frameless corner glazing maximizing unobstructed valley vistas."
+        caption: "Corner glazing opening the living room toward the valley."
         isPlan: false
   - layout: "triptych"
     sectionTitle: "Exterior Volumes & Outdoor Living"
@@ -35,24 +35,24 @@ gallery:
         isPlan: false
       - src: "../../assets/projects/06-joseph-khalifeh-villa/entrance-elevation.jpeg"
         alt: "Arrival elevation showing dark timber garage door and minimalist white cubic massing"
-        caption: "Street arrival elevation defined by solid privacy massing."
+        caption: "Street arrival elevation kept solid for residential privacy."
         isPlan: false
       - src: "../../assets/projects/06-joseph-khalifeh-villa/upper-deck.jpeg"
         alt: "Upper landscaped roof terrace over the single-story glazed living box"
-        caption: "Planted upper roof terrace overlooking the lower deck."
+        caption: "Planted upper terrace above the main glazed pavilion."
         isPlan: false
   - layout: "diptych"
     items:
       - src: "../../assets/projects/06-joseph-khalifeh-villa/timber-deck.jpeg"
         alt: "Minimalist white corner facade meeting continuous timber deck"
-        caption: "Crisp plaster geometry balanced against warm timber decking."
+        caption: "Clean white plaster walls meeting the continuous timber deck."
         isPlan: false
       - src: "../../assets/projects/06-joseph-khalifeh-villa/pool-detail.jpeg"
         alt: "Low-angle reflection across the infinity pool water surface"
-        caption: "Low-angle reflection framing the double-height tower volume."
+        caption: "Poolside perspective toward the upper bedroom volume."
         isPlan: false
 ---
 
-Located in the sculptural hillside village of **Rashana, Lebanon**, this private residential extension transforms an existing dwelling into an open, contemporary sanctuary oriented toward the surrounding valley.
+Set in **Rashana, Lebanon**, this private residential extension transforms an existing house into a clean, minimalist composition oriented toward open valley views.
 
-Working directly with the client, I developed a restrained composition of pure white plaster volumes, recessed dark-bronze glazing, and vertical timber accents. Solid street-facing elevations ensure domestic privacy at arrival, opening dramatically on the valley side onto an expansive timber deck, outdoor kitchen, and infinity-edge pool.
+Working directly with the client, I shaped the extension using simple white volumes, recessed dark glazing, and warm timber cladding. While the street-facing elevation remains closed for privacy, the valley facade opens onto a cantilevered timber terrace, outdoor kitchen, and infinity pool.

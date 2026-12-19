@@ -9,12 +9,12 @@ filterGroup: "cultural-civic"
 year: "2024"
 location: "Batroun, Lebanon"
 role: "Master of Architecture Thesis Author"
-firmOrContext: "Lebanese University — Final Year Project"
+firmOrContext: "Lebanese University, Final Year Project"
 status: "Master's Thesis"
-summary: "Final Year Oceanographic Museum on the Batroun coastline shaped by biomorphic spiral geometry and perforated marine-inspired shells."
+summary: "Final Year Oceanographic Museum on the Batroun coastline shaped by marine spiral geometry and perforated outer shells."
 heroImage: "../../assets/projects/07-aquascape/hero.jpeg"
 heroAlt: "Twilight exterior render of Aquascape Oceanographic Museum along the Batroun waterfront"
-heroCaption: "Dusk arrival perspective showing perforated shell envelope and terraced seafront promenade."
+heroCaption: "Dusk arrival view showing the perforated shell envelope and terraced seafront promenade."
 aspectHint: "wide"
 gallery:
   - layout: "drawing-full"
@@ -28,47 +28,47 @@ gallery:
     items:
       - src: "../../assets/projects/07-aquascape/master-plan.png"
         alt: "Colored master plan showing spiral roof composition and terraced coastal gardens"
-        caption: "Roof & Landscape Master Plan — Spiral promenade descending toward the Mediterranean coast."
+        caption: "Roof & Landscape Master Plan: spiral promenade descending toward the Mediterranean coast."
         isPlan: true
       - src: "../../assets/projects/07-aquascape/ground-plan.png"
         alt: "Detailed ground floor architectural plan with central cylindrical tank and radiating galleries"
-        caption: "Ground Floor Plan — Central deep-water aquarium core surrounded by exhibition wings."
+        caption: "Ground Floor Plan: central deep-water aquarium core surrounded by exhibition wings."
         isPlan: true
   - layout: "drawing-diptych"
     sectionTitle: "Coastal Sections"
     items:
       - src: "../../assets/projects/07-aquascape/section-a.jpeg"
         alt: "Architectural cross-section illustrating multi-level subterranean aquarium tanks and central vertical tank"
-        caption: "Cross Section A — Subterranean deep-water habitats anchored into coastal topography."
+        caption: "Cross Section A: subterranean deep-water tanks cut into the coastal slope."
         isPlan: true
       - src: "../../assets/projects/07-aquascape/section-b.jpeg"
         alt: "Longitudinal architectural section cutting through exhibition decks and coastal slope"
-        caption: "Longitudinal Section B — Stepped visitor progression from street entry down to marine galleries."
+        caption: "Longitudinal Section B: stepped visitor progression from street entry down to marine galleries."
         isPlan: true
   - layout: "diptych"
     sectionTitle: "Coastal Shell & Courtyard Spaces"
     items:
       - src: "../../assets/projects/07-aquascape/facade-seafront.jpeg"
         alt: "Daylight coastal view of the curved perforated facade above landscaped Batroun shore"
-        caption: "Perforated shell filtering Mediterranean sunlight across glazed gallery rings."
+        caption: "Perforated shell filtering coastal daylight across glazed gallery rings."
         isPlan: false
       - src: "../../assets/projects/07-aquascape/courtyard-atrium.jpeg"
         alt: "Interior planted courtyard framed by curved glass galleries and cellular concrete canopy"
-        caption: "Protected coastal courtyard and ramped exterior gallery terrace."
+        caption: "Sheltered coastal courtyard and ramped gallery terrace."
         isPlan: false
   - layout: "triptych"
     items:
       - src: "../../assets/projects/07-aquascape/perforated-shell.jpeg"
         alt: "View beneath curved cellular perforated shade canopy overlooking the sea"
-        caption: "Voronoi-perforated shell casting dappled shadows across the promenade."
+        caption: "Perforated concrete shell casting patterned shade across the promenade."
         isPlan: false
       - src: "../../assets/projects/07-aquascape/coastal-approach.jpeg"
         alt: "Elevated coastal view looking past the museum toward the open sea"
-        caption: "Seaward curvature aligning with coastal winds and tidal terraces."
+        caption: "Curved massing aligned with coastal topography and sea breezes."
         isPlan: false
       - src: "../../assets/projects/07-aquascape/aerial-coastline.png"
         alt: "Full seaward elevation render set against coastal terrain"
-        caption: "Full seaward elevation and terraced coastal lawn."
+        caption: "Seaward elevation and terraced coastal lawn."
         isPlan: false
   - layout: "diptych"
     sectionTitle: "Interior Experience"
@@ -79,10 +79,10 @@ gallery:
         isPlan: false
       - src: "../../assets/projects/07-aquascape/conference-view.jpeg"
         alt: "Marine research and administrative boardroom overlooking the Mediterranean horizon"
-        caption: "Oceanfront marine research and administration space."
+        caption: "Seafront marine research and administration room."
         isPlan: false
 ---
 
-Presented as my **Final Year Project** for the Master of Architecture degree at the **Lebanese University**, *Aquascape* envisions an Oceanographic Museum embedded along the coastal slope of **Batroun, Lebanon**.
+Presented as my **Final Year Project** at the **Lebanese University**, *Aquascape* is an Oceanographic Museum located along the coast of **Batroun, Lebanon**.
 
-Guided by the organic geometry of the sea—the logarithmic spiral of a nautilus shell, fluid hydrodynamic currents, and the collective swirl of schooling fish—the museum organizes its public exhibitions around a central cylindrical deep-water atrium. Visitors descend along sweeping spiral ramps from the coastal road toward subterranean tanks, shaded under a perforated bio-inspired outer shell that frames views of the Mediterranean.
+Inspired by the forms of the sea (specifically the spiral geometry of a nautilus shell and the swirling motion of schooling fish), both the master plan and perforated facade wrap around a central cylindrical aquarium core. Visitors descend along curved exhibition ramps from the street level into subterranean marine galleries shaded by a perforated concrete shell overlooking the Mediterranean.

@@ -51,7 +51,7 @@ const specs = [
 ---
 
 <BaseLayout
-  title={`${project.data.number} ${project.data.title} — ${SITE.name}`}
+  title={`${project.data.number} ${project.data.title} | ${SITE.name}`}
   description={project.data.summary}
 >
   <article>
@@ -82,7 +82,7 @@ const specs = [
               <p class="text-sm italic text-ink-secondary">“{project.data.quote}”</p>
               {project.data.quoteAuthor && (
                 <footer class="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
-                  — {project.data.quoteAuthor}
+                  {project.data.quoteAuthor}
                 </footer>
               )}
             </blockquote>

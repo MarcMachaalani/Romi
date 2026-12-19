@@ -9,7 +9,7 @@ location: "Dubai, UAE"
 role: "Architect & BIM Modeler (LOD 400)"
 firmOrContext: "Arabian Construction Company (ACC)"
 status: "In Delivery / Site Execution"
-summary: "Advanced LOD 400 BIM coordination, shop drawing production, and architectural/structural GA integration for Dubai's flagship art, design, and fashion hub."
+summary: "LOD 400 BIM coordination, shop drawing production, and architectural and structural GA drawings for Dubai's art, design, and fashion district."
 heroImage: "../../assets/projects/01-dubai-design-district/hero.jpeg"
 heroAlt: "Night waterfront aerial render of Dubai Design District towers and canal promenade"
 heroCaption: "Waterfront twilight overview across the Dubai Design District development."
@@ -37,7 +37,7 @@ gallery:
     items:
       - src: "../../assets/projects/01-dubai-design-district/plaza-towers.png"
         alt: "Towers rising behind landscaped podium courts and public sports plaza"
-        caption: "Tower elevations and active landscape recreation courts."
+        caption: "Tower elevations and landscaped recreation courts."
         isPlan: false
       - src: "../../assets/projects/01-dubai-design-district/podium-courtyard.jpg"
         alt: "Aerial view of landscaped podium deck and swimming pool terrace"
@@ -48,7 +48,7 @@ gallery:
     items:
       - src: "../../assets/projects/01-dubai-design-district/street-promenade.jpeg"
         alt: "Pedestrian promenade between glazed retail and studio podium buildings"
-        caption: "Shaded pedestrian axis and ground-floor retail interface."
+        caption: "Shaded pedestrian axis and ground-floor retail frontage."
         isPlan: false
       - src: "../../assets/projects/01-dubai-design-district/drop-off-evening.jpeg"
         alt: "Evening drop-off plaza and illuminated glass canopy entrance"
@@ -66,8 +66,8 @@ gallery:
         isPlan: false
 ---
 
-Dubai Design District (D3) serves as the Middle East's primary hub for art, design, and fashion—uniting commercial studios, residential towers, hospitality venues, and waterfront public spaces.
+Dubai Design District (D3) is the region's first and largest design hub, bringing together local and international studios in art, design, and fashion.
 
-Working under the main contractor, **Arabian Construction Company (ACC)**, I contributed as an Architect and BIM Modeler specializing in detailed shop drawing production and advanced BIM execution. My work focused on maintaining clash-free Revit models through continuous interdisciplinary coordination with MEP engineering teams.
+Working under the main contractor, **Arabian Construction Company (ACC)**, I contributed as an Architect and BIM Modeler focused on detailed shop drawing production and BIM coordination. My work centered on delivering clash-free Revit models in close collaboration with MEP disciplines, keeping architectural and General Arrangement (GA) drawings aligned with the latest IFC submissions to support site constructability.
 
-Developed to **LOD 400**, the modeling scope generated fabrication-ready packages directly supporting site construction. Beyond architectural coordination, my responsibilities encompassed structural General Arrangement (GA) drawings for slabs and vertical elements, IFC alignment tracking, and interior design integration within the unified BIM environment.
+The model was developed to **LOD 400**, producing fabrication-ready outputs for construction. Beyond architectural modeling, my scope included structural GA drawings for slabs and vertical elements alongside interior design development, keeping every discipline coordinated within a single BIM environment.

@@ -1,4 +1,4 @@
-# Romi Machaalani — Architecture Portfolio
+# Romi Machaalani: Architecture Portfolio
 
 Minimal editorial architecture portfolio built with **Astro** and **Tailwind CSS**, showcasing selected professional works, BIM LOD 400 coordination, interior design, and academic architectural studies.
 
@@ -29,7 +29,7 @@ src/
 
 1. Create an image folder under `src/assets/projects/<nn-project-slug>/` and place your renders and plans inside it.
 2. Add a Markdown file at `src/content/projects/<nn-project-slug>.md` matching the schema in `src/content.config.ts` (`number`, `title`, `category`, `typology`, `filterGroup`, `year`, `location`, `role`, `firmOrContext`, `status`, `summary`, `heroImage`, `gallery`).
-3. Run `npm run build` — Astro automatically optimizes all images to WebP, assigns responsive dimensions, and generates `/projects/<nn-project-slug>`.
+3. Run `npm run build`. Astro automatically optimizes all images to WebP, assigns responsive dimensions, and generates `/projects/<nn-project-slug>`.
 
 ## Development & Build
 

@@ -9,10 +9,10 @@ location: "Ashrafieh, Beirut, Lebanon"
 role: "Interior Design, Custom Casework & Execution Drawings"
 firmOrContext: "ESCA Studio"
 status: "Execution Documentation"
-summary: "Monolithic travertine millwork, fluted glass partitions, and full execution documentation for a refined Beirut residence."
+summary: "Interior architecture, custom travertine and timber casework, and execution drawings for a residence in Ashrafieh."
 heroImage: "../../assets/projects/04-ashrafieh-apartment/hero.jpg"
 heroAlt: "Primary salon featuring bespoke illuminated stone wall shelving, warm oak paneling, and travertine table"
-heroCaption: "Primary living salon defined by backlit stone shelving, warm timber veneer, and travertine."
+heroCaption: "Primary living salon with backlit stone shelving, warm oak veneer, and travertine surfaces."
 aspectHint: "landscape"
 gallery:
   - layout: "drawing-full"
@@ -20,46 +20,46 @@ gallery:
     items:
       - src: "../../assets/projects/04-ashrafieh-apartment/floor-plan.png"
         alt: "Architectural floor plan of Ashrafieh Apartment detailing reception salons, kitchen, and private bedrooms"
-        caption: "General Arrangement Floor Plan — Dual reception salons, central dining core, service wing, and three-bedroom private quarters."
+        caption: "General Arrangement Plan: dual reception salons, dining axis, service wing, and three bedrooms."
         isPlan: true
   - layout: "diptych"
     sectionTitle: "Reception, Kitchen & Casework"
     items:
       - src: "../../assets/projects/04-ashrafieh-apartment/living-partitions.jpeg"
         alt: "Living lounge framed by bronze-trimmed fluted glass partitions"
-        caption: "Bronze-framed fluted glass partitions modulating daylight between reception zones."
+        caption: "Bronze-framed fluted glass partitions filtering daylight between reception rooms."
         isPlan: false
       - src: "../../assets/projects/04-ashrafieh-apartment/kitchen-island.jpg"
         alt: "Minimalist kitchen featuring cantilevered marble island and concealed oak cabinetry"
-        caption: "Monolithic stone island and integrated pocket cabinetry."
+        caption: "Cantilevered stone island and full-height concealed oak joinery."
         isPlan: false
   - layout: "triptych"
     items:
       - src: "../../assets/projects/04-ashrafieh-apartment/kitchen-perspective.jpeg"
         alt: "Perspective looking from seating bar toward marble island and illuminated storage"
-        caption: "Breakfast bar counter and backlit display joinery."
+        caption: "Kitchen counter seating and recessed backlit shelving."
         isPlan: false
       - src: "../../assets/projects/04-ashrafieh-apartment/dining-room.jpeg"
         alt: "Formal dining room with sculptural oval marble table and boucle chairs"
-        caption: "Formal dining room aligned along the central gallery axis."
+        caption: "Formal dining area aligned along the central circulation spine."
         isPlan: false
       - src: "../../assets/projects/04-ashrafieh-apartment/tv-lounge.jpeg"
         alt: "Intimate TV lounge with recessed marble backdrop and floating dark console"
-        caption: "Media lounge with illuminated stone shelving and blackened steel joinery."
+        caption: "TV lounge with stone paneling and dark steel shelving."
         isPlan: false
   - layout: "diptych"
-    sectionTitle: "Material Continuity — Wet Areas"
+    sectionTitle: "Wet Areas & Stone Detailing"
     items:
       - src: "../../assets/projects/04-ashrafieh-apartment/bathroom-a.jpeg"
         alt: "Book-matched marble master bathroom with walk-in rain shower and floating vanity"
-        caption: "Book-matched Calacatta-veined marble enclosure with concealed linear lighting."
+        caption: "Book-matched marble master bathroom with recessed linear lighting."
         isPlan: false
       - src: "../../assets/projects/04-ashrafieh-apartment/bathroom-b.jpeg"
         alt: "Secondary marble bathroom featuring integrated double basin and built-in tub"
-        caption: "Monolithic floating stone basin, mirrored wall cabinetry, and sunken bath."
+        caption: "Floating double stone basin, mirrored wall cabinetry, and built-in bath."
         isPlan: false
 ---
 
-Developed with **ESCA Studio**, this residence in Beirut's Ashrafieh district pairs quiet architectural proportions with tactile natural materials—travertine, brushed oak veneer, book-matched marble, and bronze-framed fluted glass.
+Developed with **ESCA Studio**, this residence in Beirut's Ashrafieh neighborhood pairs clean architectural proportions with travertine, oak veneer, book-matched marble, and bronze-framed fluted glass.
 
-My scope spanned full interior design development, bespoke casework and millwork detailing, and finalized execution drawings ready for contractor fabrication. Every threshold—from the dual reception salons to the concealed kitchen storage and monolithic stone bathrooms—was detailed to maintain clean shadow gaps and unbroken sightlines.
+I developed the interior design, detailed all custom casework and millwork assemblies, and prepared the final execution drawings for site construction. From the dual reception salons to concealed kitchen storage and monolithic stone bathrooms, every junction was detailed to maintain clean alignment and uninterrupted sightlines.
