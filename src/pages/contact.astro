@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../data/site';
+---
+
+<BaseLayout
+  title={`Contact — ${SITE.name}`}
+  description={`Contact ${SITE.name}, Architect based in ${SITE.location}.`}
+>
+  <div class="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 pt-16 sm:pt-24 pb-16">
+    <div class="max-w-3xl space-y-14">
+      <header class="space-y-5 pb-10 border-b border-rule">
+        <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+          Inquiries &amp; Correspondence
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-medium tracking-[-0.025em] leading-[1.1] text-ink">
+          Open to architectural commissions, BIM coordination, and design collaborations.
+        </h1>
+      </header>
+
+      <dl class="divide-y divide-rule border-b border-rule">
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <dt class="sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.09em] text-ink-muted">
+            Direct Email
+          </dt>
+          <dd class="sm:col-span-8 flex flex-wrap items-center justify-between gap-4">
+            <a
+              href={`mailto:${SITE.email}`}
+              class="text-xl sm:text-2xl font-medium tracking-[-0.015em] text-ink underline underline-offset-8 decoration-rule hover:decoration-ink transition-colors"
+            >
+              {SITE.email}
+            </a>
+            <button
+              type="button"
+              id="copy-email-btn"
+              data-email={SITE.email}
+              class="px-3 py-1.5 border border-rule hover:border-ink font-mono text-[10px] uppercase tracking-[0.09em] text-ink-secondary hover:text-ink transition-colors cursor-pointer"
+            >
+              Copy Address
+            </button>
+          </dd>
+        </div>
+
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <dt class="sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.09em] text-ink-muted">
+            Location
+          </dt>
+          <dd class="sm:col-span-8 text-lg text-ink">
+            {SITE.location}
+          </dd>
+        </div>
+
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <dt class="sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.09em] text-ink-muted">
+            Curriculum Vitae
+          </dt>
+          <dd class="sm:col-span-8">
+            <a
+              href={withBase(SITE.cvUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-mono text-xs uppercase tracking-[0.08em] text-ink underline underline-offset-4 decoration-rule hover:decoration-ink transition-colors"
+            >
+              Download Romi Machaalani — CV 2026 (PDF) ↗
+            </a>
+          </dd>
+        </div>
+
+        {
+          SITE.socials.length > 0 && (
+            <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+              <dt class="sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.09em] text-ink-muted">
+                Social &amp; Profiles
+              </dt>
+              <dd class="sm:col-span-8 flex flex-wrap gap-6">
+                {SITE.socials.map((s) => (
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono text-xs uppercase tracking-[0.08em] text-ink underline underline-offset-4 decoration-rule hover:decoration-ink transition-colors"
+                  >
+                    {s.label} ↗
+                  </a>
+                ))}
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn') as HTMLButtonElement | null;
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email ?? '';
+      try {
+        await navigator.clipboard.writeText(email);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+        }, 1800);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,310 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../data/site';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => Number(a.data.number) - Number(b.data.number)
+);
+
+const totalCount = projects.length;
+const proCount = projects.filter((p) => p.data.category === 'professional').length;
+const academicCount = projects.filter((p) => p.data.category === 'academic').length;
+
+// Anchor works span both columns for architectural editorial pacing
+const isWideFeature = (num: string) => num === '01' || num === '07';
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <div class="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
+    <!-- Opening Editorial Band -->
+    <section class="pt-12 sm:pt-20 pb-10 sm:pb-14 border-b border-rule">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-4">
+            Architecture Portfolio · Selected Works ({String(totalCount).padStart(2, '0')})
+          </p>
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-medium tracking-[-0.025em] leading-[1.08] text-ink max-w-3xl">
+            Architecture, interior detail, and BIM execution.
+          </h1>
+        </div>
+        <div class="lg:col-span-4 lg:text-right space-y-2">
+          <p class="text-sm text-ink-secondary leading-relaxed max-w-sm lg:ml-auto">
+            Selected client commissions, LOD 400 BIM delivery, and academic design studies across Beirut, Dubai, West Africa, Riyadh, and Europe.
+          </p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+            {SITE.location}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & View Mode Bar -->
+    <section
+      aria-label="Filter projects"
+      class="py-5 border-b border-rule flex flex-col md:flex-row md:items-center justify-between gap-4"
+    >
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2" role="group" aria-label="Project categories">
+        <button
+          type="button"
+          data-filter="all"
+          aria-pressed="true"
+          class="filter-btn font-mono text-[11px] uppercase tracking-[0.08em] pb-1 border-b border-ink text-ink transition-colors cursor-pointer"
+        >
+          All ({String(totalCount).padStart(2, '0')})
+        </button>
+        <button
+          type="button"
+          data-filter="professional"
+          aria-pressed="false"
+          class="filter-btn font-mono text-[11px] uppercase tracking-[0.08em] pb-1 border-b border-transparent text-ink-muted hover:text-ink transition-colors cursor-pointer"
+        >
+          Professional ({String(proCount).padStart(2, '0')})
+        </button>
+        <button
+          type="button"
+          data-filter="academic"
+          aria-pressed="false"
+          class="filter-btn font-mono text-[11px] uppercase tracking-[0.08em] pb-1 border-b border-transparent text-ink-muted hover:text-ink transition-colors cursor-pointer"
+        >
+          Academic ({String(academicCount).padStart(2, '0')})
+        </button>
+        <span class="hidden sm:inline text-rule select-none">/</span>
+        <button
+          type="button"
+          data-filter="residential"
+          aria-pressed="false"
+          class="filter-btn font-mono text-[11px] uppercase tracking-[0.08em] pb-1 border-b border-transparent text-ink-muted hover:text-ink transition-colors cursor-pointer"
+        >
+          Residential
+        </button>
+        <button
+          type="button"
+          data-filter="cultural-civic"
+          aria-pressed="false"
+          class="filter-btn font-mono text-[11px] uppercase tracking-[0.08em] pb-1 border-b border-transparent text-ink-muted hover:text-ink transition-colors cursor-pointer"
+        >
+          Cultural &amp; Civic
+        </button>
+        <button
+          type="button"
+          data-filter="workplace-hospitality"
+          aria-pressed="false"
+          class="filter-btn font-mono text-[11px] uppercase tracking-[0.08em] pb-1 border-b border-transparent text-ink-muted hover:text-ink transition-colors cursor-pointer"
+        >
+          Workplace &amp; Hospitality
+        </button>
+      </div>
+
+      <div class="flex items-center gap-4 self-start md:self-auto">
+        <span id="visible-count" class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted tabular-nums">
+          {String(totalCount).padStart(2, '0')} Shown
+        </span>
+        <div class="flex items-center border border-rule">
+          <button
+            type="button"
+            id="view-grid-btn"
+            aria-pressed="true"
+            class="px-3 py-1 font-mono text-[10px] uppercase tracking-[0.09em] bg-ink text-canvas transition-colors cursor-pointer"
+          >
+            Grid
+          </button>
+          <button
+            type="button"
+            id="view-index-btn"
+            aria-pressed="false"
+            class="px-3 py-1 font-mono text-[10px] uppercase tracking-[0.09em] bg-canvas text-ink-muted hover:text-ink transition-colors cursor-pointer"
+          >
+            Index
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Grid View -->
+    <section id="works-grid" class="pt-10 sm:pt-14 grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-14 sm:gap-y-20">
+      {
+        projects.map((project, idx) => {
+          const wide = isWideFeature(project.data.number);
+          return (
+            <article
+              data-project-card
+              data-category={project.data.category}
+              data-group={project.data.filterGroup}
+              data-wide={wide ? 'true' : 'false'}
+              class:list={[
+                'gallery-card group',
+                wide ? 'md:col-span-2' : '',
+              ]}
+            >
+              <a href={withBase(`/projects/${project.id}`)} class="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
+                <div
+                  class:list={[
+                    'gallery-frame w-full overflow-hidden bg-plate border border-rule/60',
+                    wide ? 'aspect-[16/9] sm:aspect-[21/10]' : 'aspect-[4/3]',
+                  ]}
+                >
+                  <Image
+                    src={project.data.heroImage}
+                    alt={project.data.heroAlt}
+                    widths={wide ? [768, 1280, 1800] : [540, 960, 1360]}
+                    sizes={wide ? '(max-width: 1440px) 92vw, 1312px' : '(max-width: 768px) 94vw, 45vw'}
+                    loading={idx < 2 ? 'eager' : 'lazy'}
+                    fetchpriority={idx === 0 ? 'high' : undefined}
+                    decoding="async"
+                    class="w-full h-full object-cover block"
+                  />
+                </div>
+
+                <div class="pt-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-transparent group-hover:border-rule pb-3 transition-colors">
+                  <div class="flex items-baseline gap-3 min-w-0">
+                    <span class="font-mono text-xs text-stone tabular-nums shrink-0">
+                      {project.data.number}
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-medium tracking-[-0.015em] text-ink truncate">
+                      {project.data.title}
+                    </h2>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted shrink-0">
+                    <span class="tabular-nums">{project.data.year}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{project.data.location}</span>
+                    <span class="hidden sm:inline" aria-hidden="true">·</span>
+                    <span class="hidden sm:inline">{project.data.category}</span>
+                  </div>
+                </div>
+
+                <p class="mt-1 text-sm text-ink-secondary line-clamp-2 max-w-2xl">
+                  {project.data.summary}
+                </p>
+              </a>
+            </article>
+          );
+        })
+      }
+    </section>
+
+    <!-- Architectural Index List View -->
+    <section id="works-index" class="hidden pt-8">
+      <div class="hidden md:grid grid-cols-12 gap-4 pb-3 border-b border-ink font-mono text-[10px] uppercase tracking-[0.09em] text-ink-muted">
+        <div class="col-span-1">No.</div>
+        <div class="col-span-4">Project</div>
+        <div class="col-span-3">Typology</div>
+        <div class="col-span-2">Location</div>
+        <div class="col-span-2 text-right">Year</div>
+      </div>
+
+      <div class="divide-y divide-rule">
+        {
+          projects.map((project) => (
+            <a
+              href={withBase(`/projects/${project.id}`)}
+              data-project-row
+              data-category={project.data.category}
+              data-group={project.data.filterGroup}
+              class="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 py-5 items-baseline hover:bg-plate/60 px-2 -mx-2 transition-colors"
+            >
+              <div class="md:col-span-1 font-mono text-xs text-stone tabular-nums">
+                {project.data.number}
+              </div>
+              <div class="md:col-span-4 flex items-baseline gap-2">
+                <span class="text-base sm:text-lg font-medium tracking-[-0.01em] text-ink group-hover:underline underline-offset-4 decoration-1">
+                  {project.data.title}
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+                  ({project.data.category === 'professional' ? 'Client' : 'Academic'})
+                </span>
+              </div>
+              <div class="md:col-span-3 text-sm text-ink-secondary">
+                {project.data.typology}
+              </div>
+              <div class="md:col-span-2 font-mono text-xs text-ink-muted">
+                {project.data.location}
+              </div>
+              <div class="md:col-span-2 font-mono text-xs text-ink-muted md:text-right tabular-nums">
+                {project.data.year}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-project-row]'));
+  const countEl = document.getElementById('visible-count');
+
+  const gridSection = document.getElementById('works-grid');
+  const indexSection = document.getElementById('works-index');
+  const gridBtn = document.getElementById('view-grid-btn');
+  const indexBtn = document.getElementById('view-index-btn');
+
+  const applyFilter = (filter: string) => {
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const cat = card.dataset.category ?? '';
+      const group = card.dataset.group ?? '';
+      const matches = filter === 'all' || cat === filter || group === filter;
+      card.classList.toggle('hidden', !matches);
+
+      // Only span wide when showing 'all' so filtered views keep clean 2-col symmetry
+      if (card.dataset.wide === 'true') {
+        card.classList.toggle('md:col-span-2', filter === 'all');
+      }
+      if (matches) visible++;
+    });
+
+    rows.forEach((row) => {
+      const cat = row.dataset.category ?? '';
+      const group = row.dataset.group ?? '';
+      const matches = filter === 'all' || cat === filter || group === filter;
+      row.classList.toggle('hidden', !matches);
+    });
+
+    filterButtons.forEach((btn) => {
+      const active = btn.dataset.filter === filter;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.classList.toggle('border-ink', active);
+      btn.classList.toggle('text-ink', active);
+      btn.classList.toggle('border-transparent', !active);
+      btn.classList.toggle('text-ink-muted', !active);
+    });
+
+    if (countEl) {
+      countEl.textContent = `${String(visible).padStart(2, '0')} Shown`;
+    }
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.filter ?? 'all');
+    });
+  });
+
+  const setView = (mode: 'grid' | 'index') => {
+    if (!gridSection || !indexSection || !gridBtn || !indexBtn) return;
+    const isGrid = mode === 'grid';
+    gridSection.classList.toggle('hidden', !isGrid);
+    indexSection.classList.toggle('hidden', isGrid);
+
+    gridBtn.setAttribute('aria-pressed', isGrid ? 'true' : 'false');
+    indexBtn.setAttribute('aria-pressed', !isGrid ? 'true' : 'false');
+
+    gridBtn.className = isGrid
+      ? 'px-3 py-1 font-mono text-[10px] uppercase tracking-[0.09em] bg-ink text-canvas transition-colors cursor-pointer'
+      : 'px-3 py-1 font-mono text-[10px] uppercase tracking-[0.09em] bg-canvas text-ink-muted hover:text-ink transition-colors cursor-pointer';
+    indexBtn.className = !isGrid
+      ? 'px-3 py-1 font-mono text-[10px] uppercase tracking-[0.09em] bg-ink text-canvas transition-colors cursor-pointer'
+      : 'px-3 py-1 font-mono text-[10px] uppercase tracking-[0.09em] bg-canvas text-ink-muted hover:text-ink transition-colors cursor-pointer';
+  };
+
+  gridBtn?.addEventListener('click', () => setView('grid'));
+  indexBtn?.addEventListener('click', () => setView('index'));
+</script>

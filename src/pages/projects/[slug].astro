@@ -1,0 +1,213 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GalleryBlock from '../../components/GalleryBlock.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import { SITE, withBase } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => Number(a.data.number) - Number(b.data.number)
+  );
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      total: projects.length,
+      prevProject: projects[(index - 1 + projects.length) % projects.length],
+      nextProject: projects[(index + 1) % projects.length],
+    },
+  }));
+}
+
+const { project, total, prevProject, nextProject } = Astro.props;
+const { Content } = await render(project);
+
+const heroFull = await getImage({
+  src: project.data.heroImage,
+  width: Math.min(project.data.heroImage.width, 2200),
+  format: 'webp',
+  quality: 90,
+});
+
+// Precompute running figure index for sequential plate numbering
+let runningFig = 2; // 01 is hero plate
+const blocksWithIndices = project.data.gallery.map((block) => {
+  const start = runningFig;
+  runningFig += block.items.length;
+  return { block, startIndex: start };
+});
+
+const specs = [
+  { label: 'Year', value: project.data.year },
+  { label: 'Location', value: project.data.location },
+  { label: 'Program', value: project.data.typology },
+  { label: 'Role', value: project.data.role },
+  { label: 'Firm / Context', value: project.data.firmOrContext },
+  { label: 'Status', value: project.data.status },
+  ...(project.data.scale ? [{ label: 'Scale', value: project.data.scale }] : []),
+];
+---
+
+<BaseLayout
+  title={`${project.data.number} ${project.data.title} — ${SITE.name}`}
+  description={project.data.summary}
+>
+  <article>
+    <!-- Project Header & Title Band -->
+    <div class="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 pt-8 sm:pt-12 pb-8 sm:pb-10">
+      <div class="flex items-center justify-between gap-4 pb-6 border-b border-rule font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+        <a href={withBase('/')} class="hover:text-ink transition-colors">
+          ← Selected Works
+        </a>
+        <span class="tabular-nums">
+          Project {project.data.number} / {String(total).padStart(2, '0')}
+        </span>
+      </div>
+
+      <div class="pt-8 sm:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div class="lg:col-span-8">
+          <p class="font-mono text-[11px] uppercase tracking-[0.09em] text-stone mb-3">
+            {project.data.category === 'professional' ? 'Client & Practice' : 'Academic Research & Studio'} · {project.data.location}
+          </p>
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.5rem] font-medium tracking-[-0.025em] leading-[1.05] text-ink">
+            {project.data.title}
+          </h1>
+        </div>
+
+        {
+          project.data.quote && (
+            <blockquote class="lg:col-span-4 lg:text-right border-l lg:border-l-0 lg:border-r border-rule pl-4 lg:pl-0 lg:pr-4 py-1">
+              <p class="text-sm italic text-ink-secondary">“{project.data.quote}”</p>
+              {project.data.quoteAuthor && (
+                <footer class="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+                  — {project.data.quoteAuthor}
+                </footer>
+              )}
+            </blockquote>
+          )
+        }
+      </div>
+    </div>
+
+    <!-- Full-Bleed Architectural Hero Plate -->
+    <div class="mx-auto max-w-[1440px] px-0 sm:px-10 lg:px-16">
+      <figure>
+        <button
+          type="button"
+          data-lightbox-trigger
+          data-src={heroFull.src}
+          data-alt={project.data.heroAlt}
+          data-caption={project.data.heroCaption ?? project.data.heroAlt}
+          data-fig="FIG. 01"
+          data-plan="false"
+          class="group relative w-full block overflow-hidden bg-plate cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          aria-label={`Inspect hero image for ${project.data.title}`}
+        >
+          <div class="max-h-[78vh] w-full overflow-hidden">
+            <Image
+              src={project.data.heroImage}
+              alt={project.data.heroAlt}
+              widths={[768, 1280, 1920]}
+              sizes="(max-width: 1440px) 100vw, 1312px"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-auto max-h-[78vh] object-cover block transition-transform duration-700 ease-out group-hover:scale-[1.01]"
+            />
+          </div>
+          <span class="pointer-events-none absolute bottom-4 right-4 bg-canvas/90 backdrop-blur-xs border border-rule px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+            Zoom ↗
+          </span>
+        </button>
+
+        {
+          project.data.heroCaption && (
+            <figcaption class="mt-3 px-6 sm:px-0 font-mono text-[11px] text-ink-muted tracking-[0.04em]">
+              <span class="text-ink tabular-nums mr-2">01</span>
+              {project.data.heroCaption}
+            </figcaption>
+          )
+        }
+      </figure>
+    </div>
+
+    <!-- Narrative + Monospace Specification Block -->
+    <div class="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 py-14 sm:py-20 border-b border-rule">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7 space-y-5 text-[15px] sm:text-base leading-[1.72] text-ink-secondary [&>h3]:text-ink [&>h3]:font-medium [&>h3]:text-lg [&>h3]:tracking-[-0.01em] [&>h3]:pt-3 [&>p>strong]:text-ink [&>p>strong]:font-medium">
+          <Content />
+        </div>
+
+        <aside class="lg:col-span-5 border-t border-ink lg:border-t-0">
+          <div class="border-t border-rule lg:border-t-ink">
+            {
+              specs.map((row) => (
+                <div class="py-3.5 border-b border-rule grid grid-cols-12 gap-4 items-baseline">
+                  <dt class="col-span-4 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+                    {row.label}
+                  </dt>
+                  <dd class="col-span-8 text-sm text-ink leading-snug">
+                    {row.value}
+                  </dd>
+                </div>
+              ))
+            }
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Vertical Editorial Gallery (Full Plates, Diptychs & Technical Drawings) -->
+    <div class="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 pt-14 sm:pt-20 space-y-14 sm:space-y-20">
+      {
+        blocksWithIndices.map(({ block, startIndex }) => (
+          <GalleryBlock
+            sectionTitle={block.sectionTitle}
+            layout={block.layout}
+            caption={block.caption}
+            items={block.items}
+            startIndex={startIndex}
+          />
+        ))
+      }
+    </div>
+
+    <!-- Previous / Next Project Navigator -->
+    <nav
+      aria-label="Project sequence navigation"
+      class="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 pt-20 sm:pt-28"
+    >
+      <div class="border-t border-rule pt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <a
+          href={withBase(`/projects/${prevProject.id}`)}
+          class="group flex flex-col gap-1.5 pr-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        >
+          <span class="font-mono text-[10px] uppercase tracking-[0.09em] text-ink-muted">
+            ← Previous Project
+          </span>
+          <span class="text-lg sm:text-xl font-medium tracking-[-0.015em] text-ink group-hover:underline underline-offset-4 decoration-1">
+            <span class="font-mono text-sm text-stone mr-2 tabular-nums">{prevProject.data.number}</span>
+            {prevProject.data.title}
+          </span>
+        </a>
+
+        <a
+          href={withBase(`/projects/${nextProject.id}`)}
+          class="group flex flex-col sm:items-end gap-1.5 sm:pl-4 py-2 border-t sm:border-t-0 border-rule pt-6 sm:pt-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        >
+          <span class="font-mono text-[10px] uppercase tracking-[0.09em] text-ink-muted">
+            Next Project →
+          </span>
+          <span class="text-lg sm:text-xl font-medium tracking-[-0.015em] text-ink group-hover:underline underline-offset-4 decoration-1">
+            <span class="font-mono text-sm text-stone mr-2 tabular-nums">{nextProject.data.number}</span>
+            {nextProject.data.title}
+          </span>
+        </a>
+      </div>
+    </nav>
+  </article>
+
+  <Lightbox />
+</BaseLayout>

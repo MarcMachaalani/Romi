@@ -1,0 +1,127 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface GalleryItem {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  isPlan: boolean;
+}
+
+interface GalleryBlockProps {
+  sectionTitle?: string;
+  layout: 'full' | 'diptych' | 'triptych' | 'drawing-full' | 'drawing-diptych';
+  caption?: string;
+  items: GalleryItem[];
+  startIndex: number;
+}
+
+const { sectionTitle, layout, caption, items, startIndex } = Astro.props as GalleryBlockProps;
+
+const preparedItems = await Promise.all(
+  items.map(async (item, idx) => {
+    const targetWidth = item.isPlan ? 2400 : 2000;
+    const fullAsset = await getImage({
+      src: item.src,
+      width: Math.min(item.src.width, targetWidth),
+      format: 'webp',
+      quality: 90,
+    });
+    return {
+      ...item,
+      figNum: String(startIndex + idx).padStart(2, '0'),
+      fullUrl: fullAsset.src,
+    };
+  })
+);
+
+const isDrawingLayout = layout === 'drawing-full' || layout === 'drawing-diptych';
+const gridClass =
+  layout === 'diptych' || layout === 'drawing-diptych'
+    ? 'grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8'
+    : layout === 'triptych'
+      ? 'grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8'
+      : 'grid grid-cols-1';
+---
+
+<section class="space-y-4">
+  {
+    sectionTitle && (
+      <div class="pt-4 pb-1 border-b border-rule flex items-center justify-between">
+        <h2 class="font-mono text-[11px] uppercase tracking-[0.09em] text-ink-muted">
+          {sectionTitle}
+        </h2>
+      </div>
+    )
+  }
+
+  <div class={gridClass}>
+    {
+      preparedItems.map((item) => (
+        <figure class="group flex flex-col">
+          <button
+            type="button"
+            data-lightbox-trigger
+            data-src={item.fullUrl}
+            data-alt={item.alt}
+            data-caption={item.caption ?? item.alt}
+            data-fig={`FIG. ${item.figNum}`}
+            data-plan={item.isPlan || isDrawingLayout ? 'true' : 'false'}
+            class:list={[
+              'relative w-full text-left overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
+              item.isPlan || isDrawingLayout
+                ? 'bg-white border border-rule p-4 sm:p-8'
+                : 'bg-plate',
+            ]}
+            aria-label={`Inspect ${item.caption ?? item.alt}`}
+          >
+            <div class="overflow-hidden w-full">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                widths={[640, 1100, 1800]}
+                sizes={
+                  layout === 'triptych'
+                    ? '(max-width: 768px) 100vw, 31vw'
+                    : layout === 'diptych' || layout === 'drawing-diptych'
+                      ? '(max-width: 768px) 100vw, 46vw'
+                      : '(max-width: 1440px) 92vw, 1312px'
+                }
+                loading="lazy"
+                decoding="async"
+                class:list={[
+                  'w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.012]',
+                  item.isPlan || isDrawingLayout ? 'object-contain max-h-[78vh] mx-auto' : 'object-cover',
+                ]}
+              />
+            </div>
+
+            <span class="pointer-events-none absolute bottom-3 right-3 bg-canvas/90 backdrop-blur-xs border border-rule px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200">
+              {item.isPlan || isDrawingLayout ? 'Inspect Drawing ↗' : 'Zoom ↗'}
+            </span>
+          </button>
+
+          {
+            (item.caption || preparedItems.length > 1) && (
+              <figcaption class="mt-2.5 flex items-baseline justify-between gap-4">
+                <span class="font-mono text-[11px] text-ink-muted tracking-[0.04em]">
+                  <span class="text-ink tabular-nums mr-2">{item.figNum}</span>
+                  {item.caption ?? item.alt}
+                </span>
+              </figcaption>
+            )
+          }
+        </figure>
+      ))
+    }
+  </div>
+
+  {
+    caption && preparedItems.length > 1 && (
+      <p class="font-mono text-[11px] text-ink-muted tracking-[0.04em] pt-1 border-t border-rule/60">
+        {caption}
+      </p>
+    )
+  }
+</section>

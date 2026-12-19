@@ -1,0 +1,125 @@
+---
+import '../styles/global.css';
+import { SITE, withBase } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath = Astro.url.pathname.replace(base, '') || '/';
+const isWorks = currentPath === '/' || currentPath.startsWith('/projects');
+const isInfo = currentPath.startsWith('/info');
+const isContact = currentPath.startsWith('/contact');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-canvas text-ink">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:text-canvas focus:px-4 focus:py-2 focus:font-mono focus:text-xs"
+    >
+      Skip to content
+    </a>
+
+    <header class="sticky top-0 z-30 bg-canvas/92 backdrop-blur-sm border-b border-rule">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 h-16 sm:h-20 flex items-center justify-between gap-4 sm:gap-6">
+        <a href={withBase('/')} class="group flex items-baseline gap-3 min-w-0">
+          <span class="text-[13px] sm:text-base font-medium tracking-[0.05em] sm:tracking-[0.08em] uppercase text-ink whitespace-nowrap">
+            {SITE.name}
+          </span>
+          <span class="hidden md:inline font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+            Architect · Beirut
+          </span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-4 sm:gap-9 shrink-0">
+          <a
+            href={withBase('/')}
+            aria-current={isWorks ? 'page' : undefined}
+            class:list={[
+              'hairline-link font-mono text-[10.5px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.09em] py-1 transition-colors',
+              isWorks ? 'text-ink' : 'text-ink-muted hover:text-ink',
+            ]}
+          >
+            Works
+          </a>
+          <a
+            href={withBase('/info')}
+            aria-current={isInfo ? 'page' : undefined}
+            class:list={[
+              'hairline-link font-mono text-[10.5px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.09em] py-1 transition-colors',
+              isInfo ? 'text-ink' : 'text-ink-muted hover:text-ink',
+            ]}
+          >
+            About
+          </a>
+          <a
+            href={withBase('/contact')}
+            aria-current={isContact ? 'page' : undefined}
+            class:list={[
+              'hairline-link font-mono text-[10.5px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.09em] py-1 transition-colors',
+              isContact ? 'text-ink' : 'text-ink-muted hover:text-ink',
+            ]}
+          >
+            Contact
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-rule mt-24 sm:mt-32">
+      <div class="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span class="font-mono text-xs tracking-[0.12em] uppercase text-ink">
+            {SITE.monogram}
+          </span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.07em] text-ink-muted">
+            © 2026 {SITE.name}
+          </span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.07em] text-ink-muted">
+            {SITE.location}
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-2">
+          <a
+            href={`mailto:${SITE.email}`}
+            class="hairline-link font-mono text-[11px] uppercase tracking-[0.07em] text-ink-secondary hover:text-ink transition-colors"
+          >
+            {SITE.email}
+          </a>
+          <a
+            href={withBase(SITE.cvUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hairline-link font-mono text-[11px] uppercase tracking-[0.07em] text-ink-secondary hover:text-ink transition-colors"
+          >
+            CV (PDF) ↗
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

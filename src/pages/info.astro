@@ -1,0 +1,211 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import portraitImage from '../assets/portrait/romi-portrait.jpg';
+import {
+  SITE,
+  BIO,
+  EXPERIENCE,
+  EDUCATION,
+  ACHIEVEMENTS,
+  CAPABILITIES,
+  DISCIPLINES_BEYOND,
+  withBase,
+} from '../data/site';
+---
+
+<BaseLayout
+  title={`About — ${SITE.name}`}
+  description={`Curriculum Vitae and practice overview of ${SITE.name}, Architect & BIM Modeler in ${SITE.location}.`}
+>
+  <div class="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 pt-12 sm:pt-20">
+    <!-- Top Architectural Grid: Portrait Column + Bio/CV Column -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <!-- Sticky Portrait & Quick Metadata -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+        <div class="aspect-[4/5] w-full overflow-hidden bg-plate border border-rule/80">
+          <Image
+            src={portraitImage}
+            alt="Portrait of Romi Machaalani"
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 1024px) 100vw, 30vw"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-full object-cover object-top block"
+          />
+        </div>
+
+        <div class="border-t border-rule pt-4 space-y-3">
+          <div class="flex items-baseline justify-between gap-4">
+            <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">Base</span>
+            <span class="text-sm text-ink">{SITE.location}</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">Nationality</span>
+            <span class="text-sm text-ink">Lebanese — Canadian</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">Email</span>
+            <a
+              href={`mailto:${SITE.email}`}
+              class="text-sm text-ink underline underline-offset-4 decoration-rule hover:decoration-ink transition-colors"
+            >
+              {SITE.email}
+            </a>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">Languages</span>
+            <span class="text-sm text-ink">French · English · Arabic</span>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <a
+            href={withBase(SITE.cvUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between w-full px-4 py-3 border border-ink bg-canvas hover:bg-ink hover:text-canvas transition-colors font-mono text-[11px] uppercase tracking-[0.09em]"
+          >
+            <span>Download Curriculum Vitae (PDF)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Editorial Bio & Chronological CV -->
+      <div class="lg:col-span-8 space-y-16 sm:space-y-20">
+        <!-- Biography -->
+        <section class="space-y-6 pb-12 border-b border-rule">
+          <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+            Practice &amp; Biography
+          </p>
+          <h1 class="text-2xl sm:text-4xl font-medium tracking-[-0.02em] leading-[1.15] text-ink">
+            {BIO.headline}
+          </h1>
+          <div class="space-y-4 text-[15px] sm:text-base leading-[1.75] text-ink-secondary max-w-3xl">
+            {BIO.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="space-y-6">
+          <h2 class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted pb-3 border-b border-ink">
+            Experience
+          </h2>
+          <div class="divide-y divide-rule">
+            {
+              EXPERIENCE.map((item) => (
+                <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+                  <div class="sm:col-span-4 font-mono text-xs text-ink-muted tabular-nums">
+                    {item.period}
+                  </div>
+                  <div class="sm:col-span-8 space-y-1.5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 class="text-base font-medium text-ink">{item.role}</h3>
+                      <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-stone">
+                        {item.location}
+                      </span>
+                    </div>
+                    <p class="text-sm font-medium text-ink-secondary">{item.organization}</p>
+                    <p class="text-sm text-ink-secondary leading-relaxed pt-1">{item.details}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section class="space-y-6">
+          <h2 class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted pb-3 border-b border-ink">
+            Education
+          </h2>
+          <div class="divide-y divide-rule">
+            {
+              EDUCATION.map((item) => (
+                <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+                  <div class="sm:col-span-4 font-mono text-xs text-ink-muted tabular-nums">
+                    {item.period}
+                  </div>
+                  <div class="sm:col-span-8 space-y-1">
+                    <h3 class="text-base font-medium text-ink">{item.degree}</h3>
+                    <p class="text-sm text-ink-secondary">{item.institution}</p>
+                    {item.note && (
+                      <p class="font-mono text-[11px] text-ink-muted pt-1">{item.note}</p>
+                    )}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- Achievements & Volunteering -->
+        <section class="space-y-6">
+          <h2 class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted pb-3 border-b border-ink">
+            Certifications, Competitions &amp; Initiatives
+          </h2>
+          <div class="divide-y divide-rule">
+            {
+              ACHIEVEMENTS.map((item) => (
+                <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                  <div class="sm:col-span-4 font-mono text-xs text-ink-muted tabular-nums">
+                    {item.year}
+                  </div>
+                  <div class="sm:col-span-8">
+                    <p class="text-sm sm:text-base font-medium text-ink">{item.title}</p>
+                    <p class="text-sm text-ink-secondary">{item.context}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- Technical Capabilities -->
+        <section class="space-y-6">
+          <h2 class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted pb-3 border-b border-ink">
+            Software &amp; Languages
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-2">
+            {
+              CAPABILITIES.map((group) => (
+                <div class="space-y-3 border-b border-rule pb-6">
+                  <h3 class="font-mono text-[11px] uppercase tracking-[0.08em] text-stone">
+                    {group.group}
+                  </h3>
+                  <ul class="space-y-1.5 text-sm text-ink-secondary">
+                    {group.items.map((tool) => (
+                      <li>{tool}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- Disciplines Beyond Architecture -->
+        <section class="space-y-6">
+          <h2 class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted pb-3 border-b border-ink">
+            Music &amp; Fine Arts
+          </h2>
+          <div class="divide-y divide-rule">
+            {
+              DISCIPLINES_BEYOND.map((item) => (
+                <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                  <div class="sm:col-span-4 font-mono text-xs uppercase tracking-[0.07em] text-ink-muted">
+                    {item.label}
+                  </div>
+                  <div class="sm:col-span-8 text-sm text-ink-secondary leading-relaxed">
+                    {item.value}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
